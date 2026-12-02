@@ -122,6 +122,16 @@ class TestJitErrors(CUDATestCase):
         self.assertIn("NameError: name 'floor' is not defined", excstr)
 
     @skip_on_cudasim("Simulator does not use nvjitlink")
+    @unittest.skipUnless(driver._have_nvjitlink(), "LTO requires nvJitLink")
+    def test_lto_with_debug_error(self):
+        @cuda.jit(lto=True, debug=True, opt=False)
+        def kernel():
+            pass
+
+        with self.assertRaisesRegex(ValueError, "not compatible with lto=True"):
+            kernel[1, 1]()
+
+    @skip_on_cudasim("Simulator does not use nvjitlink")
     @unittest.skipIf(
         driver._have_nvjitlink(), "nvJitLink available; LTO should not error"
     )

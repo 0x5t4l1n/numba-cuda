@@ -92,7 +92,8 @@ def jit(
     :type launch_bounds: int | tuple[int]
     :param lto: Whether to enable LTO. If unspecified, LTO is enabled by
                 default when nvjitlink is available, except for kernels where
-                ``debug=True``.
+                ``debug=True``. Explicitly setting ``lto=True`` with
+                ``debug=True`` is unsupported.
     :type lto: bool
     :param shared_memory_carveout: Controls the partitioning of shared memory and L1
                                    cache on the GPU. Accepts either a string or an integer:

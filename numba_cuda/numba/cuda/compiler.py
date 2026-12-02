@@ -749,6 +749,14 @@ def compile_cuda(
     if cc is None:
         raise ValueError("Compute Capability must be supplied")
 
+    if debug and lto:
+        raise ValueError(
+            "debug=True is not compatible with lto=True. "
+            "When LTO is enabled, linking debug-annotated modules fails with "
+            "a 'Debug Info Version: IDs have conflicting behaviors' nvJitLink "
+            "error. Set debug=False or lto=False."
+        )
+
     from .descriptor import cuda_target
 
     typingctx = cuda_target.typing_context
